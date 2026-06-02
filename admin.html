@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الإدارة الآمنة - Alaa Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style-admin.css">
+</head>
+<body>
+
+    <!-- بوابة الحماية الجدارية (Login Gate) -->
+    <div class="login-overlay" id="loginOverlay">
+        <div class="login-box">
+            <h2 style="color: #fff; margin-bottom: 15px;">Alaa Store</h2>
+            <h3 style="color: #ccc; margin-bottom: 25px;">تسجيل دخول الإدارة</h3>
+            <form id="adminLoginForm">
+                <input type="text" id="adminUser" class="form-control" placeholder="اسم المستخدم (admin)" required autocomplete="off">
+                <input type="password" id="adminPass" class="form-control" placeholder="كلمة المرور (123)" required>
+                <button type="submit" style="width:100%; padding:12px; background:#007bff; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">دخول لوحة التحكم</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- محتوى لوحة التحكم السري للمدير -->
+    <div id="adminContent" style="display: none;">
+        <header class="main-header">
+            <div class="logo">Alaa Store <span style="font-size:12px; color:gray;">(الآدمن)</span></div>
+            <nav class="nav-links">
+                <a href="index.html"><i class="fas fa-store"></i> المتجر</a>
+                <a href="checkout.html"><i class="fas fa-credit-card"></i> الدفع والفواتير</a>
+                <a href="customer.html"><i class="fas fa-user"></i> حسابي</a>
+                <a href="admin.html" class="active"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+            </nav>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <button id="darkModeToggle" class="btn-dark-mode"><i class="fas fa-moon"></i></button>
+                <button class="btn-logout" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> خروج</button>
+            </div>
+        </header>
+
+        <main class="admin-container">
+            <section class="stats-grid">
+                <div class="stat-box"><h3>إجمالي الأرباح والمبيعات</h3><p id="totalSales">$0</p></div>
+                <div class="stat-box"><h3>عدد الفواتير والطلبات</h3><p id="totalOrders">0</p></div>
+                <div class="stat-box"><h3>القطع المعروضة بالمخزن</h3><p id="totalProducts">0</p></div>
+            </section>
+
+            <div class="admin-main-layout">
+                <section class="admin-form-side">
+                    <h3>إضافة قطعة ملابس جديدة</h3>
+                    <form id="addProductForm" style="margin-top:15px;">
+                        <label>اسم قطعة الملابس</label><input type="text" id="pTitle" class="form-control" required placeholder="مثال: قميص أبيض كلاسيك">
+                        <label>السعر بالدولار ($)</label><input type="number" id="pPrice" class="form-control" required placeholder="مثال: 30" min="1">
+                        <label>القسم</label>
+                        <select id="pCategory" class="form-control"><option value="رجال">رجال</option><option value="نساء">نساء</option><option value="أطفال">أطفال</option></select>
+                        <label>رابط الصورة (URL)</label><input type="url" id="pImg" class="form-control" required placeholder="ضع رابط الصورة أونلاين">
+                        <label>وصف القطعة</label><textarea id="pDesc" class="form-control" rows="3" required placeholder="وصف تفصيلي للمقاس والخامة..."></textarea>
+                        <button type="submit" style="width:100%; padding:12px; background:#007bff; color:white; border:none; border-radius:6px; font-weight:bold; cursor:pointer;">نشر وتغذية المتجر فوراً</button>
+                    </form>
+                </section>
+
+                <section class="admin-list-side">
+                    <h3>جدول المنتجات الحالي (المخزن الرئيسي)</h3>
+                    <table class="admin-table">
+                        <thead><tr><th>المنتج</th><th>القسم</th><th>السعر</th><th>التحكم</th></tr></thead>
+                        <tbody id="adminProductsTable"></tbody>
+                    </table>
+
+                    <h3 style="margin-top: 40px;">سجل الطلبات والفواتير الوادر من الزبائن</h3>
+                    <table class="admin-table">
+                        <thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>الهاتف</th><th>الوسيلة</th><th>المجموع النهائي</th></tr></thead>
+                        <tbody id="adminOrdersTable"></tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script-admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الدفع الآمن وشحن الفاتورة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style-checkout.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Alaa Store</div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fas fa-store"></i> المتجر</a>
+            <a href="checkout.html" class="active"><i class="fas fa-credit-card"></i> الدفع والفواتير</a>
+            <a href="customer.html"><i class="fas fa-user"></i> حسابي</a>
+            <a href="admin.html"><i class="fas fa-user-shield"></i> لوحة التحكم</a>
+        </nav>
+        <button id="darkModeToggle" class="btn-dark-mode"><i class="fas fa-moon"></i></button>
+    </header>
+
+    <main class="checkout-container">
+        <section class="checkout-form-section">
+            <h2><i class="fas fa-lock" style="color:#28a745;"></i> بيانات الشحن والدفع الآمن</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label>الاسم بالكامل (ثنائي أو ثلاثي)</label>
+                    <input type="text" id="custName" required placeholder="مثال: محمد علي أحمد">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف المحمول</label>
+                    <input type="tel" id="custPhone" required placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>عنوان التوصيل بالتفصيل</label>
+                    <input type="text" id="custAddress" required placeholder="المحافظة، المدينة، اسم الشارع، رقم المبنى">
+                </div>
+
+                <div class="form-group">
+                    <label>اختر طريقة الدفع</label>
+                    <div class="payment-options-grid">
+                        <div class="payment-option active" data-method="Visa"><i class="fab fa-cc-visa"></i> بطاقة فيزا / ماستر كارد</div>
+                        <div class="payment-option" data-method="Vodafone Cash"><i class="fas fa-mobile-alt"></i> فودافون كاش</div>
+                    </div>
+                </div>
+
+                <div id="dynamicPaymentFields" class="dynamic-fields-box">
+                    <div id="visaFields">
+                        <div class="form-group">
+                            <label>رقم البطاقة الائتمانية (16 رقم)</label>
+                            <input type="text" id="cardNum" placeholder="4242 4242 4242 4242" maxlength="16">
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <div class="form-group" style="flex:1;"><label>تاريخ الانتهاء (MM/YY)</label><input type="text" id="cardExpiry" placeholder="12/28" maxlength="5"></div>
+                            <div class="form-group" style="flex:1;"><label>الرمز (CVV)</label><input type="password" id="cardCvv" placeholder="123" maxlength="3"></div>
+                        </div>
+                    </div>
+                    <div id="vodafoneFields" style="display: none;">
+                        <p style="font-size: 13px; color: #856404; background: #fff3cd; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+                            يرجى تحويل المبلغ الإجمالي إلى محفظتنا الكاش برقم <strong>(01012345678)</strong> ثم اكتب رقم محفظتك بالأسفل للتأكيد.
+                        </p>
+                        <div class="form-group">
+                            <label>رقم المحفظة التي قمت بالتحويل منها</label>
+                            <input type="text" id="vfPhone" placeholder="010xxxxxxxx" maxlength="11">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-order">تأكيد الطلب وشحن المنتجات</button>
+            </form>
+        </section>
+
+        <aside class="checkout-summary-section">
+            <div class="summary-box">
+                <h3>ملخص المشتريات</h3>
+                <div id="checkoutSummaryList"></div>
+                <div class="price-breakdown" style="margin-top:15px; font-size:14px; border-top:1px solid var(--border-color); padding-top:15px; display:flex; flex-direction:column; gap:8px;">
+                    <div style="display:flex; justify-content:space-between;"><span>إجمالي المنتجات:</span> <span id="subTotal">$0</span></div>
+                    <div style="display:flex; justify-content:space-between;"><span>مصاريف شحن وتوصيل ثابته:</span> <span>$5</span></div>
+                    <div style="display:flex; justify-content:space-between; color:gray;"><span>الضرائب (14%):</span> <span id="taxTotal">$0</span></div>
+                </div>
+                <div style="font-size:20px; font-weight:bold; color:var(--accent); margin-top:15px; text-align:left;">الإجمالي: $<span id="checkoutTotal">0</span></div>
+            </div>
+
+            <div class="invoices-box">
+                <h3>سجل فواتيرك الصادرة</h3>
+                <div id="invoicesHistoryList"></div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script-checkout.js"></script>
+</body>
+</html>

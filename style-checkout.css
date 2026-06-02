@@ -1,0 +1,33 @@
+:root { --bg-primary: #f8f9fa; --bg-surface: #ffffff; --text-main: #212529; --text-muted: #6c757d; --accent: #007bff; --border-color: #dee2e6; }
+.dark-theme { --bg-primary: #121212; --bg-surface: #1e1e1e; --text-main: #f8f9fa; --text-muted: #a0a0a0; --accent: #375a7f; --border-color: #333333; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
+body { background-color: var(--bg-primary); color: var(--text-main); }
+
+.main-header { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; background: var(--bg-surface); border-bottom: 1px solid var(--border-color); }
+.logo { font-size: 26px; font-weight: bold; color: var(--accent); }
+.nav-links a { text-decoration: none; color: var(--text-main); margin: 0 15px; font-weight: 500; }
+.nav-links a.active { color: var(--accent); }
+.btn-dark-mode { background: none; border: none; font-size: 20px; color: var(--text-main); cursor: pointer; }
+
+.checkout-container { display: flex; padding: 40px 5%; gap: 40px; flex-wrap: wrap; }
+.checkout-form-section { flex: 1.3; min-width: 300px; background: var(--bg-surface); padding: 30px; border-radius: 12px; border: 1px solid var(--border-color); }
+.checkout-summary-section { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 30px; }
+.summary-box, .invoices-box { background: var(--bg-surface); padding: 25px; border-radius: 12px; border: 1px solid var(--border-color); }
+
+h2, h3 { margin-bottom: 20px; color: var(--text-main); }
+.form-group { margin-bottom: 18px; display: flex; flex-direction: column; gap: 8px; }
+.form-group label { font-size: 14px; font-weight: 500; }
+.form-group input { padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; background: var(--bg-primary); color: inherit; outline: none; }
+
+.payment-options-grid { display: flex; gap: 15px; margin-top: 5px; }
+.payment-option { flex: 1; padding: 15px; border: 2px solid var(--border-color); border-radius: 6px; text-align: center; cursor: pointer; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s; }
+.payment-option.active { border-color: var(--accent); background: rgba(0, 123, 255, 0.08); color: var(--accent); }
+.dynamic-fields-box { background: var(--bg-primary); padding: 20px; border-radius: 8px; border: 1px dashed var(--border-color); margin: 20px 0; }
+
+.btn-submit-order { width: 100%; padding: 14px; background: #28a745; color: white; border: none; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; }
+.btn-submit-order:hover { background: #218838; }
+
+.checkout-summary-item { display: flex; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+.invoice-card { background: var(--bg-primary); padding: 15px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 15px; font-size: 14px; }
+.invoice-card-header { display: flex; justify-content: space-between; font-weight: bold; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 8px; }
+.btn-print-invoice { background: var(--accent); color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; }
